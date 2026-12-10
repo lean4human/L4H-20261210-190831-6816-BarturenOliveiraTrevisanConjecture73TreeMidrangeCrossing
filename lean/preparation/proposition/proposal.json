@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that for every $\\delta>0$, uniformly over finite trees $T$ with $p\\le k_n-1$ and $\\theta_{j(T)}(F_2)\\le-\\delta$,\n$$\n1-\\alpha_0(T)=\\frac{2}{2-n\\,\\theta_{j(T)}(F_2)}+o(1/n)\n\\qquad(n\\to\\infty).\n$$\nEquivalently, for every $\\delta>0$ and $\\varepsilon>0$ there is a single $N$ such that every such tree of order $n\\ge N$ satisfies",
+      "id": "uniform-domain",
+      "lean_fragment": "  ∀ δ ε : ℝ, 0 < δ → 0 < ε →\n    ∃ N : ℕ, ∀ {W : Type} [Fintype W] [DecidableEq W]\n      (T : SimpleGraph W) [DecidableRel T.Adj], T.IsTree →\n      N ≤ Fintype.card W →\n      BarturenOliveiraTrevisan.leaves T < BarturenOliveiraTrevisan.midrank (Fintype.card W) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T$ be a finite simple undirected tree of order $n\\ge2$ with $p$ leaves, so $p$ counts vertices of degree one. Put $k_n=\\lceil n/2\\rceil$ and $j(T)=k_n-p$. Let $V_2=\\{v\\in V(T):\\deg_T(v)=2\\}$ and $F_2=T[V_2]$, retaining every edge of $T$ between two vertices in $V_2$. The eigenvalue $\\theta_j(F_2)$ is the $j$th smallest eigenvalue of the real adjacency matrix of $F_2$, counted with multiplicity. Lemma 3.9 gives $1\\le j(T)\\le |V_2|$ for $n\\ge3$ and $p\\le k_n-1$.",
+      "id": "leaf-rank",
+      "lean_fragment": "def BarturenOliveiraTrevisan.midrank (n : ℕ) : ℕ := (n + 1) / 2\n\ndef BarturenOliveiraTrevisan.leaves : ℕ :=\n  (Finset.univ.filter fun v : V => T.degree v = 1).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T$ be a finite simple undirected tree of order $n\\ge2$ with $p$ leaves, so $p$ counts vertices of degree one. Put $k_n=\\lceil n/2\\rceil$ and $j(T)=k_n-p$. Let $V_2=\\{v\\in V(T):\\deg_T(v)=2\\}$ and $F_2=T[V_2]$, retaining every edge of $T$ between two vertices in $V_2$. The eigenvalue $\\theta_j(F_2)$ is the $j$th smallest eigenvalue of the real adjacency matrix of $F_2$, counted with multiplicity. Lemma 3.9 gives $1\\le j(T)\\le |V_2|$ for $n\\ge3$ and $p\\le k_n-1$.",
+      "id": "forest-spectrum",
+      "lean_fragment": "/-- The induced graph on every vertex of degree two in the original tree. -/\nabbrev BarturenOliveiraTrevisan.degreeTwoForest : SimpleGraph {v : V // T.degree v = 2} :=\n  T.induce {v | T.degree v = 2}\n\ndef BarturenOliveiraTrevisan.alphaMatrix (α : ℝ) : Matrix V V ℝ :=\n  (1 - α) • T.adjMatrix ℝ + α • T.degMatrix ℝ\n\nprivate theorem alphaMatrix_hermitian (α : ℝ) :\n    (BarturenOliveiraTrevisan.alphaMatrix T α).IsHermitian :=\n  ((T.isHermitian_adjMatrix ℝ).smul (by simp [IsSelfAdjoint])).add\n    ((T.isHermitian_degMatrix ℝ).smul (by simp [IsSelfAdjoint]))\n\n/-- Mathlib indexes the spectrum in decreasing order, starting at zero. -/\nnoncomputable def BarturenOliveiraTrevisan.forestEigenvalue (j : ℕ) (hj : 0 < j)\n    (hcard : j ≤ Fintype.card {v : V // T.degree v = 2}) : ℝ :=\n  ((BarturenOliveiraTrevisan.degreeTwoForest T).isHermitian_adjMatrix ℝ).eigenvalues₀\n    ⟨Fintype.card {v : V // T.degree v = 2} - j, by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T$ be a finite simple undirected tree of order $n\\ge2$ with $p$ leaves, so $p$ counts vertices of degree one. Put $k_n=\\lceil n/2\\rceil$ and $j(T)=k_n-p$. Let $V_2=\\{v\\in V(T):\\deg_T(v)=2\\}$ and $F_2=T[V_2]$, retaining every edge of $T$ between two vertices in $V_2$. The eigenvalue $\\theta_j(F_2)$ is the $j$th smallest eigenvalue of the real adjacency matrix of $F_2$, counted with multiplicity. Lemma 3.9 gives $1\\le j(T)\\le |V_2|$ for $n\\ge3$ and $p\\le k_n-1$.",
+      "id": "valid-rank",
+      "lean_fragment": "      let j := BarturenOliveiraTrevisan.midrank (Fintype.card W) - BarturenOliveiraTrevisan.leaves T\n      ∃ (hj : 0 < j) (hcard : j ≤ Fintype.card {v : W // T.degree v = 2}),\n        let n := (Fintype.card W : ℝ)\n        let θ := BarturenOliveiraTrevisan.forestEigenvalue T j hj hcard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(T)$ and $D(T)$ be the real adjacency and diagonal degree matrices. For $A_\\alpha(T)=(1-\\alpha)A(T)+\\alpha D(T)$, let $\\widehat\\lambda_\\alpha(T)$ be its $k_n$th smallest eigenvalue, counted with multiplicity, and write $d_\\alpha=\\operatorname{tr}(A_\\alpha(T))/n=\\alpha(2-2/n)$. Define",
+      "id": "matrix-midrange-mean",
+      "lean_fragment": "def BarturenOliveiraTrevisan.alphaMatrix (α : ℝ) : Matrix V V ℝ :=\n  (1 - α) • T.adjMatrix ℝ + α • T.degMatrix ℝ\n\nprivate theorem alphaMatrix_hermitian (α : ℝ) :\n    (BarturenOliveiraTrevisan.alphaMatrix T α).IsHermitian :=\n  ((T.isHermitian_adjMatrix ℝ).smul (by simp [IsSelfAdjoint])).add\n    ((T.isHermitian_degMatrix ℝ).smul (by simp [IsSelfAdjoint]))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS(T)=\\{\\alpha\\in[1/2,1]:\\widehat\\lambda_\\alpha(T)\\le d_\\alpha\\},\n\\qquad \\alpha_0(T)=\\max S(T).\n$$",
+      "id": "success-set",
+      "lean_fragment": "noncomputable def BarturenOliveiraTrevisan.successSet (hn : 0 < Fintype.card V) : Set ℝ :=\n  {α | α ∈ Set.Icc (1 / 2 : ℝ) 1 ∧\n    (alphaMatrix_hermitian T α).eigenvalues₀\n      ⟨Fintype.card V - BarturenOliveiraTrevisan.midrank (Fintype.card V), by\n        unfold BarturenOliveiraTrevisan.midrank\n        omega⟩ ≤\n      (BarturenOliveiraTrevisan.alphaMatrix T α).trace / (Fintype.card V : ℝ)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for every $\\delta>0$ and $\\varepsilon>0$ there is a single $N$ such that every such tree of order $n\\ge N$ satisfies\n$$\n\\left|(1-\\alpha_0(T))-\\frac{2}{2-n\\,\\theta_{j(T)}(F_2)}\\right|\\le\\frac{\\varepsilon}{n}.\n$$",
+      "id": "greatest-crossing-and-error",
+      "lean_fragment": "        let n := (Fintype.card W : ℝ)\n        let θ := BarturenOliveiraTrevisan.forestEigenvalue T j hj hcard\n        θ ≤ -δ →\n        ∃ (hn : 0 < Fintype.card W) (α₀ : ℝ),\n          IsGreatest (BarturenOliveiraTrevisan.successSet T hn) α₀ ∧\n          |(1 - α₀) - 2 / (2 - n * θ)| ≤ ε / n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9bc27b707a90cdd92477f019cbc94637f6dcd040",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the uniform little-o law explicit with a common size threshold, dependent spectral rank witnesses, the greatest element of the complete success set, and the absolute error estimate.",
+      "credit": "Elvia P. Barturén, Elismar R. Oliveira and Vilmar Trevisan posed Conjecture 7.3 in arXiv:2611.36281v1, page 25. The fixed TrureTuring TreeMidrangeCrossing.result is the registered later full solution.",
+      "motivation": "The final midrange crossing separates the successful spectral inequality from its eventual failure in trees with fewer than the midrange number of leaves. The conjecture seeks its first-order location from the full degree-two forest spectrum.",
+      "statement": "Prove that for every $\\delta>0$, uniformly over finite trees $T$ with $p\\le k_n-1$ and $\\theta_{j(T)}(F_2)\\le-\\delta$,\n$$\n1-\\alpha_0(T)=\\frac{2}{2-n\\,\\theta_{j(T)}(F_2)}+o(1/n)\n\\qquad(n\\to\\infty).\n$$\nEquivalently, for every $\\delta>0$ and $\\varepsilon>0$ there is a single $N$ such that every such tree of order $n\\ge N$ satisfies\n$$\n\\left|(1-\\alpha_0(T))-\\frac{2}{2-n\\,\\theta_{j(T)}(F_2)}\\right|\\le\\frac{\\varepsilon}{n}.\n$$",
+      "title": "Barturén–Oliveira–Trevisan Conjecture 7.3 on the last midrange crossing of a tree"
+    },
+    "zh": {
+      "contribution": "冻结命题明确一致小量的量词顺序、谱秩有效性、整个成功集合的最大元以及绝对误差不等式，保留原猜想的全部适用范围。",
+      "credit": "Elvia P. Barturén、Elismar R. Oliveira 与 Vilmar Trevisan 在 arXiv:2611.36281v1 第25页猜想7.3提出原命题。TrureTuring 的固定声明 TreeMidrangeCrossing.result 为后续完整解答。",
+      "motivation": "对于叶子数低于中位秩的有限树，原作者研究中位特征值不超过谱均值的最后一次交越，并用完整度二诱导森林的谱刻画其一阶位置。",
+      "statement": "证明对每个 $\\delta>0$，当 $n\\to\\infty$ 时，下式在所有满足 $p\\le k_n-1$ 且 $\\theta_{j(T)}(F_2)\\le-\\delta$ 的有限树 $T$ 上一致成立\n$$\n1-\\alpha_0(T)=\\frac{2}{2-n\\,\\theta_{j(T)}(F_2)}+o(1/n).\n$$\n等价地，对每个 $\\delta>0$ 和 $\\varepsilon>0$，存在同一个 $N$，使得每棵阶 $n\\ge N$ 的这类树都满足\n$$\n\\left|(1-\\alpha_0(T))-\\frac{2}{2-n\\,\\theta_{j(T)}(F_2)}\\right|\\le\\frac{\\varepsilon}{n}.\n$$",
+      "title": "Barturén–Oliveira–Trevisan 猜想 7.3：树的中位特征值最后一次交越的一阶律"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-190831-6816-BarturenOliveiraTrevisanConjecture73TreeMidrangeCrossing",
+  "review_scope": {
+    "boundary_cases": "Even and odd order agree with the ceiling rank, and the full success interval includes both endpoints and equality at the mean. The natural threshold covers small orders and theta=-delta is included.",
+    "correspondence": {
+      "conclusion": "The same greatest successful parameter has an error at most epsilon divided by order for all sufficiently large eligible trees, equivalent to uniform little-o of reciprocal order.",
+      "correspondence": "The frozen definitions use the reversed zero-based spectral indices, positive-order and rank witnesses, and the trace average. The entire source statement is represented.",
+      "definitions": "Sections 2.2–2.5, Definition 3.5 and Lemma 3.9 fix graph matrices, increasing spectral ranks, leaf deficit, full induced forest, success set and greatest element.",
+      "hypotheses": "The finite simple undirected tree, low-leaf condition, positive real gap and negative indexed eigenvalue agree with IsTree, the strict natural leaf bound and the real inequality in Lean.",
+      "reviewer": "site-review-14uZ-pimOlALpN0O8MNi3KP6cdY9GDS46-r7Ls4pYu8",
+      "scope": "The target is the external authors’ complete Conjecture 7.3 on individual trees. Remarks 3.3 and 8.14 formulate further questions with independent source locations.",
+      "source_statement": "ArXiv:2611.36281v1, Section 7, Conjecture 7.3, page 25, states the uniform first-order law over low-leaf trees with a fixed negative forest spectral gap."
+    },
+    "dependencies": "The source definitions and Lemma 3.9 justify the mathematical objects and rank witnesses. The fixed Lean declaration uses definitionally matching graph, matrix and spectral definitions. Admission and proof CI remain pending.",
+    "domains": "All finite vertex types with decidable equality and all simple graphs with decidable adjacency satisfying IsTree are included. Spectral parameters are real, ranks and vertex numbers natural.",
+    "nonvacuity": "Definition 3.5 establishes the success-set maximum. Low-leaf spiders with deficit one have increasingly long degree-two paths, whose least eigenvalues are at most minus one for paths with an edge.",
+    "preparer": "site-publication-9bc27b707a90cdd92477f019cbc94637f6dcd040",
+    "reviewer": "site-review-14uZ-pimOlALpN0O8MNi3KP6cdY9GDS46-r7Ls4pYu8",
+    "source_sha256": "259c9b5f36751922527ea222dedb95d06b24c579b2bc1132f6a8c5378f7d2acc",
+    "target_digest": "ed2b0ba758778beca82f46736647d827875e190aa68856138be41a34e298544b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Elvia P. Barturén",
+      "Elismar R. Oliveira",
+      "Vilmar Trevisan"
+    ],
+    "locator": "arXiv:2611.36281v1, §7, Conjecture 7.3 (First-order law), printed and PDF p. 25. 第 7 节猜想 7.3（一阶律），印刷页及 PDF 第 25 页。",
+    "path": "README.md",
+    "prior_credit": "Barturén, Oliveira and Trevisan pose the uniform first-order law in Conjecture 7.3 and give two-sided criteria in Theorem 7.1. TrureTuring contributors prove the full conjecture in TreeMidrangeCrossing.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4. 原作者在猜想 7.3 提出一致一阶律，在定理 7.1 给出双侧判据。TrureTuring 贡献者在提交 5f1bb01d92f79c036c93b564d2a7931573620ef4 的 TreeMidrangeCrossing.result 中证明完整猜想。",
+    "revision": "9bc27b707a90cdd92477f019cbc94637f6dcd040",
+    "sha256": "259c9b5f36751922527ea222dedb95d06b24c579b2bc1132f6a8c5378f7d2acc"
+  },
+  "source_digest": "259c9b5f36751922527ea222dedb95d06b24c579b2bc1132f6a8c5378f7d2acc",
+  "sources": {
+    "README.md": {
+      "sha256": "259c9b5f36751922527ea222dedb95d06b24c579b2bc1132f6a8c5378f7d2acc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Spectrum\nimport Mathlib.Combinatorics.SimpleGraph.Acyclic\nimport Mathlib.Combinatorics.SimpleGraph.LapMatrix\n\nvariable {V : Type} [Fintype V] [DecidableEq V]\nvariable (T : SimpleGraph V) [DecidableRel T.Adj]\n\n/-- One-based increasing rank of the midrange eigenvalue. -/\ndef BarturenOliveiraTrevisan.midrank (n : ℕ) : ℕ := (n + 1) / 2\n\ndef BarturenOliveiraTrevisan.leaves : ℕ :=\n  (Finset.univ.filter fun v : V => T.degree v = 1).card\n\n/-- The induced graph on every vertex of degree two in the original tree. -/\nabbrev BarturenOliveiraTrevisan.degreeTwoForest : SimpleGraph {v : V // T.degree v = 2} :=\n  T.induce {v | T.degree v = 2}\n\ndef BarturenOliveiraTrevisan.alphaMatrix (α : ℝ) : Matrix V V ℝ :=\n  (1 - α) • T.adjMatrix ℝ + α • T.degMatrix ℝ\n\nprivate theorem alphaMatrix_hermitian (α : ℝ) :\n    (BarturenOliveiraTrevisan.alphaMatrix T α).IsHermitian :=\n  ((T.isHermitian_adjMatrix ℝ).smul (by simp [IsSelfAdjoint])).add\n    ((T.isHermitian_degMatrix ℝ).smul (by simp [IsSelfAdjoint]))\n\n/-- Mathlib indexes the spectrum in decreasing order, starting at zero. -/\nnoncomputable def BarturenOliveiraTrevisan.forestEigenvalue (j : ℕ) (hj : 0 < j)\n    (hcard : j ≤ Fintype.card {v : V // T.degree v = 2}) : ℝ :=\n  ((BarturenOliveiraTrevisan.degreeTwoForest T).isHermitian_adjMatrix ℝ).eigenvalues₀\n    ⟨Fintype.card {v : V // T.degree v = 2} - j, by omega⟩\n\nnoncomputable def BarturenOliveiraTrevisan.successSet (hn : 0 < Fintype.card V) : Set ℝ :=\n  {α | α ∈ Set.Icc (1 / 2 : ℝ) 1 ∧\n    (alphaMatrix_hermitian T α).eigenvalues₀\n      ⟨Fintype.card V - BarturenOliveiraTrevisan.midrank (Fintype.card V), by\n        unfold BarturenOliveiraTrevisan.midrank\n        omega⟩ ≤\n      (BarturenOliveiraTrevisan.alphaMatrix T α).trace / (Fintype.card V : ℝ)}\n\n/-- Barturén, Oliveira and Trevisan, arXiv:2611.36281v1, §7, Conjecture 7.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ δ ε : ℝ, 0 < δ → 0 < ε →\n    ∃ N : ℕ, ∀ {W : Type} [Fintype W] [DecidableEq W]\n      (T : SimpleGraph W) [DecidableRel T.Adj], T.IsTree →\n      N ≤ Fintype.card W →\n      BarturenOliveiraTrevisan.leaves T < BarturenOliveiraTrevisan.midrank (Fintype.card W) →\n      let j := BarturenOliveiraTrevisan.midrank (Fintype.card W) - BarturenOliveiraTrevisan.leaves T\n      ∃ (hj : 0 < j) (hcard : j ≤ Fintype.card {v : W // T.degree v = 2}),\n        let n := (Fintype.card W : ℝ)\n        let θ := BarturenOliveiraTrevisan.forestEigenvalue T j hj hcard\n        θ ≤ -δ →\n        ∃ (hn : 0 < Fintype.card W) (α₀ : ℝ),\n          IsGreatest (BarturenOliveiraTrevisan.successSet T hn) α₀ ∧\n          |(1 - α₀) - 2 / (2 - n * θ)| ≤ ε / n\n",
+    "state": "preparing",
+    "target_digest": "ed2b0ba758778beca82f46736647d827875e190aa68856138be41a34e298544b"
+  },
+  "target_id": "proposition"
+}
