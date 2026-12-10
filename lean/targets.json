@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-190831-6816-BarturenOliveiraTrevisanConjecture73TreeMidrangeCrossing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every $\\delta>0$, uniformly over finite trees $T$ with $p\\le k_n-1$ and $\\theta_{j(T)}(F_2)\\le-\\delta$,\n$$\n1-\\alpha_0(T)=\\frac{2}{2-n\\,\\theta_{j(T)}(F_2)}+o(1/n)\n\\qquad(n\\to\\infty).\n$$\nEquivalently, for every $\\delta>0$ and $\\varepsilon>0$ there is a single $N$ such that every such tree of order $n\\ge N$ satisfies\n$$\n\\left|(1-\\alpha_0(T))-\\frac{2}{2-n\\,\\theta_{j(T)}(F_2)}\\right|\\le\\frac{\\varepsilon}{n}.\n$$",
+          "title": "Barturén–Oliveira–Trevisan Conjecture 7.3 on the last midrange crossing of a tree",
+          "value": "The conjecture gives the leading location of the final crossing in terms of the degree-two forest's adjacency spectrum, uniformly over trees with a fixed negative spectral gap at the leaf-deficit rank."
+        },
+        "zh": {
+          "statement": "证明对每个 $\\delta>0$，当 $n\\to\\infty$ 时，下式在所有满足 $p\\le k_n-1$ 且 $\\theta_{j(T)}(F_2)\\le-\\delta$ 的有限树 $T$ 上一致成立\n$$\n1-\\alpha_0(T)=\\frac{2}{2-n\\,\\theta_{j(T)}(F_2)}+o(1/n).\n$$\n等价地，对每个 $\\delta>0$ 和 $\\varepsilon>0$，存在同一个 $N$，使得每棵阶 $n\\ge N$ 的这类树都满足\n$$\n\\left|(1-\\alpha_0(T))-\\frac{2}{2-n\\,\\theta_{j(T)}(F_2)}\\right|\\le\\frac{\\varepsilon}{n}.\n$$",
+          "title": "Barturén–Oliveira–Trevisan 猜想 7.3：树的中位特征值最后一次交越的一阶律",
+          "value": "该猜想用度二顶点诱导森林的邻接谱确定最后一次交越的位置主项。当由叶子数缺额确定的谱值与零保持固定的负向间隙时，误差估计对所有符合条件的树一致。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Elvia P. Barturén",
+          "Elismar R. Oliveira",
+          "Vilmar Trevisan"
+        ],
+        "locator": "arXiv:2611.36281v1, §7, Conjecture 7.3 (First-order law), printed and PDF p. 25. 第 7 节猜想 7.3（一阶律），印刷页及 PDF 第 25 页。",
+        "path": "README.md",
+        "prior_credit": "Barturén, Oliveira and Trevisan pose the uniform first-order law in Conjecture 7.3 and give two-sided criteria in Theorem 7.1. TrureTuring contributors prove the full conjecture in TreeMidrangeCrossing.result at commit 5f1bb01d92f79c036c93b564d2a7931573620ef4. 原作者在猜想 7.3 提出一致一阶律，在定理 7.1 给出双侧判据。TrureTuring 贡献者在提交 5f1bb01d92f79c036c93b564d2a7931573620ef4 的 TreeMidrangeCrossing.result 中证明完整猜想。",
+        "revision": "9bc27b707a90cdd92477f019cbc94637f6dcd040",
+        "sha256": "259c9b5f36751922527ea222dedb95d06b24c579b2bc1132f6a8c5378f7d2acc"
+      },
+      "state": "preparing",
+      "target_digest": "ed2b0ba758778beca82f46736647d827875e190aa68856138be41a34e298544b"
+    }
+  }
 }
