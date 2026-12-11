@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The asymptotic threshold may be raised to five. The source explicitly notes that the low-leaf family begins at order five.",
+      "clause": "uniform-domain",
+      "conclusion": "The bound at the end of the target therefore expresses the uniform little-o statement, allowing N to depend only on delta and epsilon.",
+      "definitions": "The order is the cardinality of the finite vertex type, with the leaf number and midrange rank defined on the actual tree.",
+      "dependencies": "The finite type and decidability instances provide the finite graph and real matrices. Section 2.1 of the paper defines uniform constants over the family.",
+      "hypotheses": "The source requires a finite simple undirected tree with p at most k_n minus one, and theta at most minus delta. Lean uses IsTree, strict natural inequality, and the later spectral-gap implication.",
+      "nonvacuity": "For arbitrarily large n the spider of Definition 6.1 has k_n minus one leaves and its long degree-two path has a negative smallest eigenvalue bounded away from zero.",
+      "quantifiers": "The positive real gap and tolerance are universally quantified before the existential natural threshold N. Every finite vertex type and every tree of order at least N then falls under the same threshold.",
+      "scope_and_credit": "Conjecture 7.3 of the external authors on page 25 supplies the entire universal claim. The later fixed TrureTuring result addresses this same family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For even n=2k the rank is k, and for odd n=2k+1 the rank is k+1. Equality p=k_n lies outside the low-leaf regime.",
+      "clause": "leaf-rank",
+      "conclusion": "The resulting leaf deficit is the natural number j = k_n-p, the rank appearing in the forest eigenvalue.",
+      "definitions": "The filtered cardinality counts precisely vertices of degree one. Natural division (n+1)/2 is the ceiling of n/2 for both even and odd n.",
+      "dependencies": "Section 2.3 equation (3), Definition 2.1 and Section 2.5 describe the ceiling rank and leaves. Lean finite graph degrees are those of T.",
+      "hypotheses": "The source leaf condition p <= k_n-1 agrees with the strict natural comparison leaves T < midrank n for the orders in question.",
+      "nonvacuity": "For each n at least seven the spider with k_n minus one leaves has deficit one, giving concrete positive ranks.",
+      "quantifiers": "The count and the rank are determined separately for every tree, after the universal tree quantification.",
+      "scope_and_credit": "The authors use the leaf-deficit rank in Definition 2.5 and in Conjecture 7.3. The local count matches upstream midrank and leaves.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=1 the index is card(V_2)-1, and at j=card(V_2) it is zero. Repeated eigenvalues and a forest with multiple components are permitted.",
+      "clause": "forest-spectrum",
+      "conclusion": "The value selected by forestEigenvalue is the paper theta_j(F_2), using the full induced forest including its isolated vertices.",
+      "definitions": "The subtype consists of every vertex with original tree degree two. The induced adjacency matrix is real symmetric. Its decreasing zero-based index card(V_2)-j equals the jth increasing rank counted with multiplicity.",
+      "dependencies": "Section 2.5 and Definition 2.5 give the full induced forest and ordered adjacency eigenvalues. Matrix eigenvalues₀ uses the reverse ordering described in the fixed upstream definitions.",
+      "hypotheses": "The rank has positive and upper-bound witnesses, supplied explicitly in the target. The spectral gap is imposed on that indexed eigenvalue of the full forest.",
+      "nonvacuity": "A long degree-two path with at least two vertices forms a valid forest with a smallest eigenvalue at most minus one, as seen from an edge principal submatrix.",
+      "quantifiers": "For every eligible tree the forest is uniquely induced from the same finite vertex type, and the rank is fixed by its leaf count.",
+      "scope_and_credit": "The external conjecture specifically uses F_2. The upstream middleForest and forestEigenvalue implement the same full forest.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No rank zero or rank beyond the forest cardinality is possible on the low-leaf family at sufficiently large order. The small orders are removed by N.",
+      "clause": "valid-rank",
+      "conclusion": "The target requires the witnesses before considering theta <= -delta, which guarantees that the expression theta_j(F_2) is defined throughout the eligible low-leaf family.",
+      "definitions": "Natural subtraction is exact for leaves < midrank, so the local let j denotes the positive leaf deficit. The dependent cardinal bound makes the Fin index valid.",
+      "dependencies": "Paper Lemma 3.9 on page 13 and fixed upstream leafDeficit_range on lines 83 onward establish rank validity from the given tree and leaf conditions.",
+      "hypotheses": "Lemma 3.9 gives both rank inequalities for n at least three under p <= k_n-1. Increasing the threshold to five ensures those hypotheses.",
+      "nonvacuity": "The positive deficit one of the extremal spider is at most the length of its long run, so the witnessed domain has arbitrarily large examples.",
+      "quantifiers": "For each low-leaf tree beyond N the existential rank witnesses precede the implication for its fixed negative spectral gap.",
+      "scope_and_credit": "These rank witnesses encode a source-proved definition obligation and introduce no extra restriction on the conjecture of Barturén, Oliveira and Trevisan.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both alpha=1/2 and alpha=1 use the same symmetric matrix definition. The trace formula requires positive n, supplied by the target witness.",
+      "clause": "matrix-midrange-mean",
+      "conclusion": "The success-set inequality compares the selected real ordered eigenvalue to the trace divided by the same vertex count.",
+      "definitions": "The matrix is the real scalar combination (1-alpha)A+alpha D. The midrange is the one-based increasing ceiling rank, and the trace mean equals alpha(2-2/n) by the tree edge count.",
+      "dependencies": "Section 2.2 equation (2), Section 2.3 and Definition 2.1 derive the matrix and its mean. The upstream alpha_mean lemma at lines 55–67 records the trace identity.",
+      "hypotheses": "A finite simple undirected tree has a zero-diagonal symmetric adjacency matrix and a real diagonal degree matrix. Positive order is supplied before the success set is used.",
+      "nonvacuity": "The definition applies for every alpha in the closed interval and every actual finite tree of positive order, including the low-leaf spiders.",
+      "quantifiers": "For each real alpha in the success interval the matrix and its trace mean are determined by the chosen tree.",
+      "scope_and_credit": "The paper defines the Nikiforov matrix and midrange convention. The fixed upstream alphaMatrix matches the local scalar combination.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included. The non-strict inequality includes equality at the mean, and the source establishes that one half belongs to S(T).",
+      "clause": "success-set",
+      "conclusion": "The local successSet denotes exactly S(T) from Definition 3.5. The final IsGreatest property chooses its global maximum.",
+      "definitions": "The decreasing zero-based eigenvalue index n-midrank n selects the correct increasing rank. Membership combines the closed interval with the non-strict spectral inequality.",
+      "dependencies": "Section 3 Definition 3.5 on page 11 defines this set. The upstream crossings at lines 69–75 has the same interval, rank and mean.",
+      "hypotheses": "The only size witness needed to form the indexed eigenvalue is positive finite order. The target supplies it in the final existential conclusion.",
+      "nonvacuity": "Definition 3.5 proves compactness and nonemptiness using continuity and Property 3.1, hence the greatest parameter is well defined for the trees under consideration.",
+      "quantifiers": "The set ranges over all real alpha in the full closed interval from one half to one, for the same tree.",
+      "scope_and_credit": "The authors leave interval structure open in Remark 3.3 and warn about multiple crossings in Remark 3.8. The target retains the full set and its greatest element.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality at the gap boundary theta=-delta is included. Arbitrary positive tolerances yield the usual limiting ratio zero, including by taking smaller tolerances.",
+      "clause": "greatest-crossing-and-error",
+      "conclusion": "The absolute difference of 1-alpha₀ and 2/(2-n*theta) is at most epsilon/n, exactly the uniform o(1/n) formulation of Conjecture 7.3.",
+      "definitions": "The real n is the cast of the vertex cardinality, theta is the indexed forest adjacency eigenvalue, and alpha₀ is specified by IsGreatest of the full success set.",
+      "dependencies": "The pinned result at lines 711–723 has precisely the same greatest-element witness and absolute error. The registered quantitative theorem supplies its supporting estimate, with CI validation pending.",
+      "hypotheses": "The fixed negative gap guarantees theta <= -delta < 0 and the positive-order witness guarantees n>0. Thus 2-n*theta is positive.",
+      "nonvacuity": "The spider family with deficit one and fixed negative spectral gap shows that the uniform assertion controls an infinite family, while source Definition 3.5 ensures success exists.",
+      "quantifiers": "For each delta and epsilon positive, a threshold is fixed uniformly, and each eligible tree with theta <= -delta has a greatest successful alpha satisfying the error estimate.",
+      "scope_and_credit": "The positive direction proves the original conjecture of the three paper authors. The TrureTuring declaration is a later full solution at the specified commit and is credited as prior-solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b62e9de55e500e037b8c98d3dea994fafee561b9e7e9829ec6c415ea5c6205be",
+  "repository": "lean4human/L4H-20261210-190831-6816-BarturenOliveiraTrevisanConjecture73TreeMidrangeCrossing",
+  "reviewer_operation": "site-review-14uZ-pimOlALpN0O8MNi3KP6cdY9GDS46-r7Ls4pYu8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact external conjecture at page 25, the uniform notation at page 3, the graph matrices and ranks at pages 4–6, Definition 3.5 at page 11 and Lemma 3.9 at page 13 account for every mathematical obligation. The freeze preserves the fixed gap, low-leaf regime, full induced forest, real ordered spectra, global maximum and uniform error with a common N. The explicit existence witnesses express rank validity and a positive order and the source already proves the greatest success exists. The registered upstream result covers the full positive direction at its pinned revision.",
+  "source_digest": "259c9b5f36751922527ea222dedb95d06b24c579b2bc1132f6a8c5378f7d2acc",
+  "target_id": "proposition"
+}

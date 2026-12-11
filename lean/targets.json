@@ -24,6 +24,30 @@
           "value": "该猜想用度二顶点诱导森林的邻接谱确定最后一次交越的位置主项。当由叶子数缺额确定的谱值与零保持固定的负向间隙时，误差估计对所有符合条件的树一致。"
         }
       },
+      "review": {
+        "boundary_cases": "Even and odd order agree with the ceiling rank, and the full success interval includes both endpoints and equality at the mean. The natural threshold covers small orders and theta=-delta is included.",
+        "correspondence": {
+          "conclusion": "The same greatest successful parameter has an error at most epsilon divided by order for all sufficiently large eligible trees, equivalent to uniform little-o of reciprocal order.",
+          "correspondence": "The frozen definitions use the reversed zero-based spectral indices, positive-order and rank witnesses, and the trace average. The entire source statement is represented.",
+          "definitions": "Sections 2.2–2.5, Definition 3.5 and Lemma 3.9 fix graph matrices, increasing spectral ranks, leaf deficit, full induced forest, success set and greatest element.",
+          "hypotheses": "The finite simple undirected tree, low-leaf condition, positive real gap and negative indexed eigenvalue agree with IsTree, the strict natural leaf bound and the real inequality in Lean.",
+          "reviewer": "site-review-14uZ-pimOlALpN0O8MNi3KP6cdY9GDS46-r7Ls4pYu8",
+          "scope": "The target is the external authors’ complete Conjecture 7.3 on individual trees. Remarks 3.3 and 8.14 formulate further questions with independent source locations.",
+          "source_statement": "ArXiv:2611.36281v1, Section 7, Conjecture 7.3, page 25, states the uniform first-order law over low-leaf trees with a fixed negative forest spectral gap."
+        },
+        "dependencies": "The source definitions and Lemma 3.9 justify the mathematical objects and rank witnesses. The fixed Lean declaration uses definitionally matching graph, matrix and spectral definitions. Admission and proof CI remain pending.",
+        "domains": "All finite vertex types with decidable equality and all simple graphs with decidable adjacency satisfying IsTree are included. Spectral parameters are real, ranks and vertex numbers natural.",
+        "evidence": {
+          "audit_sha256": "38480c11cde350d1cc619ba4e072ed8a5178839f10ad69234fc2d8f9b6faa53c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b62e9de55e500e037b8c98d3dea994fafee561b9e7e9829ec6c415ea5c6205be"
+        },
+        "nonvacuity": "Definition 3.5 establishes the success-set maximum. Low-leaf spiders with deficit one have increasingly long degree-two paths, whose least eigenvalues are at most minus one for paths with an edge.",
+        "preparer": "site-publication-9bc27b707a90cdd92477f019cbc94637f6dcd040",
+        "reviewer": "site-review-14uZ-pimOlALpN0O8MNi3KP6cdY9GDS46-r7Ls4pYu8",
+        "source_sha256": "259c9b5f36751922527ea222dedb95d06b24c579b2bc1132f6a8c5378f7d2acc",
+        "target_digest": "ed2b0ba758778beca82f46736647d827875e190aa68856138be41a34e298544b"
+      },
       "source": {
         "authors": [
           "Elvia P. Barturén",
@@ -36,7 +60,7 @@
         "revision": "9bc27b707a90cdd92477f019cbc94637f6dcd040",
         "sha256": "259c9b5f36751922527ea222dedb95d06b24c579b2bc1132f6a8c5378f7d2acc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ed2b0ba758778beca82f46736647d827875e190aa68856138be41a34e298544b"
     }
   }
